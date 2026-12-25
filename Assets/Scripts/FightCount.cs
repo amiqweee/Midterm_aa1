@@ -1,11 +1,13 @@
 using TMPro;
 using UnityEngine;
 using System.Collections;
+using NUnit.Framework.Constraints;
 
 public class FightCount : MonoBehaviour
 {
     public GameObject countdownPanel;
     public TextMeshProUGUI countdownText;
+    public bool fightCount { get; private set; }
 
     void Start()
     {
@@ -26,6 +28,7 @@ public class FightCount : MonoBehaviour
         yield return new WaitForSeconds(1);
 
         countdownText.text = "GO!";
+        fightCount = true;
         yield return new WaitForSeconds(1);
 
         countdownPanel.SetActive(false);

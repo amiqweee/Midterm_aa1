@@ -10,6 +10,7 @@ public class HeroPlayer : MonoBehaviour
     public TextMeshProUGUI healthText;
     public GameObject hitEffect;
     public GameObject attackEffect;
+    public bool isDead { get; private set; }
     void Update()
     {
         if (Keyboard.current.qKey.wasPressedThisFrame)
@@ -19,6 +20,18 @@ public class HeroPlayer : MonoBehaviour
         if (Keyboard.current.eKey.wasReleasedThisFrame)
         {
             HitState();
+        }
+        if (Keyboard.current.aKey.isPressed)
+        {
+
+        }
+        if (Keyboard.current.dKey.isPressed)
+        {
+
+        }
+        if (Keyboard.current.spaceKey.isPressed)
+        {
+
         }
     }
 
@@ -30,6 +43,7 @@ public class HeroPlayer : MonoBehaviour
 
     public void DeadState()
     {
+        isDead = true;
         animatorController.SetBool("Death", true);
     }
 
