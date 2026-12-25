@@ -1,0 +1,52 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+
+public class HeroPlayer : MonoBehaviour
+{
+    public Animator animatorController;
+    public int herohealth = 100;
+    public TextMeshProUGUI healthText;
+    public GameObject hitEffect;
+    public GameObject attackEffect;
+    void Update()
+    {
+        if (Keyboard.current.qKey.wasPressedThisFrame)
+        {
+            AttackState();
+        }
+        if (Keyboard.current.eKey.wasReleasedThisFrame)
+        {
+            HitState();
+        }
+    }
+
+    public void AttackState()
+    {
+        animatorController.SetTrigger("Attack");
+        attackEffect.SetActive(true);
+    }
+
+    public void DeadState()
+    {
+        animatorController.SetBool("Death", true);
+    }
+
+    public void HitState()
+    {
+        animatorController.SetTrigger("Hit");
+        herohealth -= 20;
+        
+        if(herohealth <= 0)
+        {
+            DeadState();
+            healthText.text = "Hero Health: 0";
+        }
+        else
+        {
+            healthText.text = "Hero Health: " + herohealth.ToString();
+            hitEffect.SetActive(true);
+        }
+    }
+}
